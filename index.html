@@ -1,0 +1,342 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Harish Jeyasurya K</title>
+<meta name="claude:search" content="Personal portfolio of a computer science student focused on cloud computing, DevOps and machine learning. Shows internships, projects such as an AWS video streaming pipeline built with infrastructure as code, hackathon results, skills and certifications. Resume website, developer portfolio, cloud engineer portfolio.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: blueprint-grid hero, then a two-column ledger (label left, content right) that stacks on phones.
+   The AWS streaming pipeline is the one bold moment; everything else stays quiet. */
+:root {
+  --bg: #F2F5FA;
+  --surface: #FFFFFF;
+  --ink: #0E1B33;
+  --muted: #55627B;
+  --line: #D3DBE9;
+  --accent: #2756C5;
+  --accent-soft: #E2EAFA;
+  --signal: #D9641A;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A1226; --surface: #101B34; --ink: #E8EEF9; --muted: #95A3BF;
+    --line: #22314F; --accent: #7BA0FF; --accent-soft: #15254A; --signal: #FF9A55;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0A1226; --surface: #101B34; --ink: #E8EEF9; --muted: #95A3BF;
+  --line: #22314F; --accent: #7BA0FF; --accent-soft: #15254A; --signal: #FF9A55;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap {
+  max-width: 1080px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.mono { font-family: var(--font-mono); }
+
+/* Hero */
+.hero {
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 1.5rem);
+  padding-bottom: 3.5rem;
+  border-bottom: 1px solid var(--line);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 36px 36px;
+  background-position: -1px -1px;
+}
+.hero-fade { background: linear-gradient(to bottom, transparent 40%, var(--bg) 100%); }
+.nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; align-items: center; padding-bottom: 3.5rem; }
+.nav .mark { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); letter-spacing: 0.04em; }
+.nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; list-style: none; margin: 0; padding: 0; }
+.nav a { font-size: 0.9rem; color: var(--ink); text-decoration: none; font-weight: 500; }
+.nav a:hover { color: var(--accent); }
+.eyebrow { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 1rem; }
+h1 {
+  font-family: var(--font-display); font-weight: 800; letter-spacing: -0.03em;
+  font-size: clamp(2.6rem, 8.5vw, 6rem); line-height: 0.98; margin: 0 0 1.5rem;
+  text-wrap: balance;
+}
+.lede { max-width: 56ch; font-size: clamp(1.05rem, 2.2vw, 1.25rem); color: var(--muted); margin: 0 0 2rem; }
+.lede strong { color: var(--ink); font-weight: 600; }
+.facts { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; padding: 1.25rem 0 0; border-top: 1px solid var(--line); list-style: none; }
+.facts li { min-width: 0; }
+.facts b { display: block; font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.facts span { font-size: 0.82rem; color: var(--muted); }
+
+/* Sections */
+.sec { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 1.5rem 2.5rem; padding-block: 3.5rem; border-top: 1px solid var(--line); }
+.sec:first-of-type { border-top: 0; }
+.sec > h2 { margin: 0; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; padding-top: 0.45rem; }
+@media (max-width: 760px) { .sec { grid-template-columns: minmax(0, 1fr); padding-block: 2.5rem; } }
+
+.entry { padding-bottom: 2rem; }
+.entry:last-child { padding-bottom: 0; }
+.entry-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.15rem 1rem; align-items: baseline; }
+h3 { font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; letter-spacing: -0.015em; margin: 0; line-height: 1.25; text-wrap: balance; }
+.org { color: var(--accent); font-weight: 500; margin: 0.15rem 0 0.75rem; }
+.date { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+.entry ul { margin: 0; padding-left: 1.15rem; }
+.entry li { margin-bottom: 0.4rem; max-width: 68ch; }
+.entry li::marker { color: var(--accent); }
+.entry p { margin: 0; max-width: 68ch; }
+
+/* Pipeline */
+.project-feature { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: clamp(1.1rem, 3vw, 2rem); margin-bottom: 2.5rem; }
+.pipe { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem; counter-reset: none; }
+.pipe li { position: relative; margin: 0; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 10px; padding: 0.9rem 1rem; min-width: 0; }
+.pipe li:not(:last-child)::after {
+  content: ""; position: absolute; top: 50%; right: -1.5rem; width: 1.25rem; height: 2px; background: var(--signal);
+  transform: translateY(-50%);
+}
+.pipe li:not(:last-child)::before {
+  content: ""; position: absolute; top: 50%; right: -1.55rem; width: 0.5rem; height: 0.5rem;
+  border-top: 2px solid var(--signal); border-right: 2px solid var(--signal);
+  transform: translateY(-50%) rotate(45deg); z-index: 1;
+}
+.pipe b { display: block; font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; }
+.pipe span { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); letter-spacing: 0.03em; text-transform: uppercase; }
+.rails { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
+.rails div { border: 1px dashed var(--line); border-radius: 10px; padding: 0.6rem 1rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; font-size: 0.9rem; }
+.rails div span { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.pipe-note { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); margin: 0.9rem 0 1.25rem; }
+@media (max-width: 760px) {
+  .pipe { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .pipe li:not(:last-child)::after { top: auto; bottom: -1.45rem; right: auto; left: 1.4rem; width: 2px; height: 1.2rem; transform: none; }
+  .pipe li:not(:last-child)::before { top: auto; bottom: -1.5rem; right: auto; left: calc(1.4rem - 0.2rem); transform: rotate(135deg); }
+  .rails { grid-template-columns: minmax(0, 1fr); }
+}
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.tags li { margin: 0; font-family: var(--font-mono); font-size: 0.75rem; padding: 0.2rem 0.6rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--bg); }
+.project-feature .tags li { background: var(--accent-soft); }
+
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 2.5rem; }
+.grid2 .entry { padding-bottom: 0; border-top: 1px solid var(--line); padding-top: 1.25rem; }
+.role { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); margin: 0.2rem 0 0.7rem; }
+@media (max-width: 760px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+
+/* Skills */
+.skills { display: grid; gap: 0; margin: 0; }
+.skills > div { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 0.5rem 1.5rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+.skills > div:first-child { padding-top: 0; }
+.skills dt { font-weight: 600; }
+.skills dd { margin: 0; color: var(--muted); }
+@media (max-width: 760px) { .skills > div { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; } }
+
+.certs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.certs li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.8rem 1rem; min-width: 0; }
+.certs li.top { grid-column: 1 / -1; border-color: var(--accent); background: var(--accent-soft); }
+.certs b { display: block; font-weight: 600; line-height: 1.35; }
+.certs span { font-size: 0.82rem; color: var(--muted); }
+@media (max-width: 760px) { .certs { grid-template-columns: minmax(0, 1fr); } }
+
+.wins { list-style: none; margin: 0; padding: 0; }
+.wins li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.25rem 1.25rem; padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
+.wins li:first-child { padding-top: 0; }
+.wins b { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { .wins li { grid-template-columns: minmax(0, 1fr); } }
+
+/* Contact */
+.contact { padding-block: 4rem 3rem; border-top: 1px solid var(--line); }
+.contact h2 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.03em; font-size: clamp(2rem, 6vw, 3.6rem); line-height: 1.05; margin: 0 0 1.75rem; text-wrap: balance; }
+.reach { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.chip { display: inline-flex; align-items: center; gap: 0.75rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.5rem 0.5rem 0.5rem 1rem; min-width: 0; }
+.chip code { font-family: var(--font-mono); font-size: 0.9rem; user-select: all; overflow-wrap: anywhere; }
+.chip button { font: inherit; font-size: 0.8rem; font-weight: 500; cursor: pointer; border: 0; border-radius: 7px; padding: 0.35rem 0.75rem; background: var(--accent); color: var(--surface); }
+.chip button:hover { opacity: 0.88; }
+.place { margin: 1.25rem 0 0; color: var(--muted); font-size: 0.9rem; }
+footer { border-top: 1px solid var(--line); padding-block: 1.25rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+
+<header class="hero">
+  <div class="hero-fade">
+    <div class="wrap">
+      <nav class="nav" aria-label="Sections">
+        <span class="mark">HJK / Sivakasi, Tamil Nadu</span>
+        <ul>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <p class="eyebrow">Cloud &amp; DevOps Engineer · ML Practitioner</p>
+      <h1>Harish Jeyasurya K</h1>
+      <p class="lede">Computer science student building on AWS, with hands-on CI/CD, Docker, Kubernetes and Infrastructure as Code, plus practical <strong>ML and LLM training</strong>. I have led the team in every hackathon I have entered.</p>
+      <ul class="facts">
+        <li><b>AWS SAA</b><span>Certified Solutions Architect – Associate</span></li>
+        <li><b>8.3</b><span>CGPA, B.E. CSE</span></li>
+        <li><b>3rd of ~400</b><span>teams, on-spot ML hackathon</span></li>
+        <li><b>~0.97</b><span>accuracy, Amazon ML competition</span></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="sec" id="education">
+    <h2>Education</h2>
+    <article class="entry">
+      <div class="entry-head"><h3>B.E. Computer Science and Engineering</h3><span class="date">2024 – 2028</span></div>
+      <p class="org">K.P.R. Institute of Engineering and Technology, Coimbatore</p>
+      <p>CGPA 8.3 (Semester VI ongoing)</p>
+      <ul class="tags"><li>Data Structures</li><li>Database Management Systems</li><li>Deep Neural Networks</li><li>Computer Vision</li><li>Web Technology</li></ul>
+    </article>
+  </section>
+
+  <section class="sec" id="experience">
+    <h2>Experience</h2>
+    <div>
+      <article class="entry">
+        <div class="entry-head"><h3>DevOps Intern</h3><span class="date">Jun 2026 – Jul 2026</span></div>
+        <p class="org">Cognifyz IT Solutions</p>
+        <ul>
+          <li>Built and automated a CI/CD pipeline in a team DevOps project, covering build and deployment of containerised applications.</li>
+          <li>Worked with Docker and Kubernetes to containerise and orchestrate services as part of the team's delivery workflow.</li>
+          <li>Collaborated on pipeline design, troubleshooting and release automation.</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <div class="entry-head"><h3>DevOps Intern</h3></div>
+        <p class="org">Iagami IT</p>
+        <ul>
+          <li>Contributed to a team DevOps project, working on automation and deployment workflows.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="skills">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <div><dt>Cloud &amp; DevOps</dt><dd>AWS (S3, Lambda, CloudFront, MediaConvert, CloudWatch, IAM), Docker, Kubernetes, Terraform, CloudFormation, CI/CD</dd></div>
+      <div><dt>Machine Learning</dt><dd>ML model training, LLM training</dd></div>
+      <div><dt>Programming</dt><dd>Python, Java, C</dd></div>
+      <div><dt>OS &amp; Scripting</dt><dd>Linux, Shell scripting</dd></div>
+      <div><dt>Web &amp; Databases</dt><dd>HTML, CSS, React, Flask, MySQL, MongoDB (basic)</dd></div>
+      <div><dt>Tools</dt><dd>Git, VS Code, Power BI</dd></div>
+    </dl>
+  </section>
+
+  <section class="sec" id="projects">
+    <h2>Projects</h2>
+    <div>
+      <article class="project-feature">
+        <div class="entry-head"><h3>Infrastructure as Code for Adaptive Bitrate Video Streaming</h3></div>
+        <p class="org" style="margin-bottom:0.5rem">AWS Cloud / Infrastructure as Code</p>
+        <p style="max-width:68ch;margin:0">An adaptive bitrate video streaming pipeline on AWS, provisioned entirely through Infrastructure as Code.</p>
+        <ol class="pipe" aria-label="Pipeline stages">
+          <li><b>S3</b><span>Storage</span></li>
+          <li><b>Lambda</b><span>Automation</span></li>
+          <li><b>MediaConvert</b><span>Transcoding</span></li>
+          <li><b>CloudFront</b><span>Delivery</span></li>
+        </ol>
+        <div class="rails">
+          <div><b>CloudWatch</b><span>Monitoring</span></div>
+          <div><b>IAM</b><span>Access control</span></div>
+        </div>
+        <p class="pipe-note">Stages and cross-cutting services as listed in the project.</p>
+        <ul class="tags"><li>S3</li><li>Lambda</li><li>MediaConvert</li><li>CloudFront</li><li>CloudWatch</li><li>IAM</li></ul>
+      </article>
+
+      <div class="grid2">
+        <article class="entry">
+          <h3>MindCraft</h3>
+          <p class="role">Smart India Hackathon · Smart Education · Team Lead, Full-stack Developer</p>
+          <p>Led the team in building a gamified e-learning platform with AI-driven mentorship and behaviour-based design to improve learner focus and motivation. Developed frontend and backend modules for task tracking, progress visualisation and personalised habit analytics.</p>
+          <ul class="tags"><li>React</li><li>Flask</li><li>MySQL</li><li>HTML</li><li>CSS</li></ul>
+        </article>
+        <article class="entry">
+          <h3>IBVAP</h3>
+          <p class="role">Intelligent Border Video Analytics Platform · SIH 2026 · Team Lead</p>
+          <p>Designed an AI and computer-vision based video analytics solution for border surveillance (problem statement SIH26187). Prepared the solution architecture, technical approach, feasibility and impact analysis for the final presentation.</p>
+        </article>
+        <article class="entry">
+          <h3>ExploreX</h3>
+          <p class="role">Local Tourism and Destination Guide · Mobile app project</p>
+          <p>A native Android app for discovering local destinations, with user authentication, cloud-backed data and map integration.</p>
+          <ul class="tags"><li>Java</li><li>XML</li><li>Android Studio</li><li>Firebase Authentication</li><li>Cloud Firestore</li><li>Google Maps SDK</li></ul>
+        </article>
+        <article class="entry">
+          <h3>Brain MRI Tumor Segmentation</h3>
+          <p class="role">Classical Methods vs U-Net · Computer vision mini project, team of 4</p>
+          <p>Compared classical image-processing approaches with a U-Net deep learning model for tumor segmentation on the LGG MRI Segmentation dataset.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="certifications">
+    <h2>Certifications</h2>
+    <ul class="certs">
+      <li class="top"><b>AWS Certified Solutions Architect – Associate</b><span>Amazon Web Services</span></li>
+      <li><b>AWS Cloud Essentials</b><span>Amazon Web Services</span></li>
+      <li><b>Red Hat System Administration II (RH134)</b><span>Red Hat Academy</span></li>
+      <li><b>Java Programming</b><span>Udemy</span></li>
+      <li><b>Full Stack Development</b><span>Udemy</span></li>
+      <li><b>Privacy and Security in Social Media</b><span>NPTEL</span></li>
+    </ul>
+  </section>
+
+  <section class="sec" id="achievements">
+    <h2>Hackathons &amp; wins</h2>
+    <ul class="wins">
+      <li><b>3rd place</b><span>Among ~400 teams in an on-spot ML training hackathon.</span></li>
+      <li><b>~0.97</b><span>Accuracy from a model trained in an Amazon ML competition.</span></li>
+      <li><b>Team lead</b><span>Led the team in every hackathon entered, including SRM hackathons and Smart India Hackathon.</span></li>
+      <li><b>LeetCode</b><span>Solves algorithmic problems regularly.</span></li>
+    </ul>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Looking for Cloud, DevOps and ML engineering roles.</h2>
+    <div class="reach">
+      <div class="chip"><code id="email">harishjeyasurya@gmail.com</code><button type="button" id="copy-email" data-target="email">Copy</button></div>
+      <div class="chip"><code id="phone">7395924255</code><button type="button" id="copy-phone" data-target="phone">Copy</button></div>
+    </div>
+    <p class="place">Sivakasi, Tamil Nadu, India</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Harish Jeyasurya K · Cloud &amp; DevOps</div>
+</footer>
+
+<script>
+document.querySelectorAll('.chip button').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var node = document.getElementById(btn.dataset.target);
+    var text = node.textContent;
+    function done() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1600); }
+    function select() {
+      var r = document.createRange(); r.selectNodeContents(node);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Selected'; setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+    }
+    try {
+      navigator.clipboard.writeText(text).then(done, select);
+    } catch (e) { select(); }
+  });
+});
+</script>
+
+</body></html>
